@@ -21,13 +21,15 @@ services:
 
   # 3. API FastAPI
   web:
-    build: .
+    build: ./backend
     container_name: tracker_api
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     volumes:
-      - .:/app
+      - ./backend:/app
     ports:
       - "8000:8000"
+    env_file:
+      - ./backend/.env
     environment:
       - REDIS_BROKER_URL=redis://redis:6379/0
       - DATABASE_URL=postgresql+asyncpg://postgres:postgrespassword@db:5432/supermarket_db
@@ -37,25 +39,28 @@ services:
 
   # 4. Worker de Celery (Ejecuta las tareas de scraping)
   celery_worker:
-    build: .
+    build: ./backend
     container_name: tracker_celery_worker
     command: celery -A app.workers.celery_app worker --loglevel=info
     volumes:
-      - .:/app
+      - ./backend:/app
+    env_file:
+      - ./backend/.env
     environment:
       - REDIS_BROKER_URL=redis://redis:6379/0
       - REDIS_RESULT_BACKEND=redis://redis:6379/1
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgrespassword@db:5432/supermarket_db
     depends_on:
       - redis
       - db
 
   # 5. Celery Beat (El reloj programador Cron)
   celery_beat:
-    build: .
+    build: ./backend
     container_name: tracker_celery_beat
     command: celery -A app.workers.celery_app beat --loglevel=info
     volumes:
-      - .:/app
+      - ./backend:/app
     environment:
       - REDIS_BROKER_URL=redis://redis:6379/0
     depends_on:

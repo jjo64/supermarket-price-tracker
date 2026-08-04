@@ -1,15 +1,22 @@
 # Byte-compiled / optimized / DLL files
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
 
 # Celery
-celerybeat-schedule*
+**/celerybeat-schedule*
+
+# Node.js
+**/node_modules/
+.eslintcache
+.stylelintcache
+dist/
+build/
 
 # Environments
-.env
-.venv
+**/.env
+.venv/
 venv/
 env/
 
@@ -19,3 +26,5 @@ env/
 
 # Documentación (omitida temporalmente por petición del usuario)
 app/docs/
+backend/app/docs/
+
