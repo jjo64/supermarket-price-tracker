@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Celery
+celerybeat-schedule*
+
+# Environments
+.env
+.venv
+venv/
+env/
+
+# IDEs
+.idea/
+.vscode/
+
+# Documentación (omitida temporalmente por petición del usuario)
+app/docs/
